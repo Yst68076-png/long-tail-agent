@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Due-Diligence Agent</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;
+margin:0 auto;padding:0 1em 3em;line-height:1.55;color:#1a1a2e;background:#fafafa}
+header{background:#14213d;color:#fff;padding:1.2em 1.4em;border-radius:0 0 12px 12px}
+header h1{margin:0;font-size:1.5em}header p{margin:.4em 0 0;opacity:.85}
+.card{background:#fff;border:1px solid #e2e2e2;border-radius:12px;
+padding:1.2em 1.4em;margin-top:1.2em;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{margin-top:0}.muted{color:#666;font-size:.9em}
+label{display:block;margin:.6em 0 .2em;font-weight:600}
+input,select{font-size:1rem;padding:.55em .7em;border:1px solid #ccc;
+border-radius:8px;width:100%;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .8em}
+button{font-size:1rem;padding:.6em 1.4em;border:0;border-radius:8px;
+background:#14213d;color:#fff;cursor:pointer;margin-top:1em}
+button:hover{background:#1f3355}
+.badge{display:inline-block;padding:.2em .7em;border-radius:999px;
+font-weight:700;font-size:.95em}
+.badge-low{background:#dcfce7;color:#166534}
+.badge-medium{background:#fef9c3;color:#854d0e}
+.badge-high{background:#fee2e2;color:#991b1b}
+.badge-unknown{background:#e5e7eb;color:#374151}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6em;margin:1em 0}
+.stat div{background:#f4f6fb;border-radius:8px;padding:.7em .9em}
+.stat b{display:block;font-size:1.15em}.stat span{font-size:.8em;color:#666}
+.unknown{background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #f59e0b;
+border-radius:8px;padding:.8em 1em;margin:.8em 0}
+.unknown b{color:#92400e}
+section{margin-top:1.2em}section h3{margin-bottom:.4em}
+table{border-collapse:collapse;width:100%;font-size:.9em}
+th,td{border:1px solid #ddd;padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#f4f6fb}code{background:#f1f1f1;padding:.1em .3em;border-radius:4px}
+pre{background:#111827;color:#e5e7eb;padding:1em;border-radius:8px;overflow:auto}
+.alertlog{white-space:pre-wrap;background:#111827;color:#a7f3d0;
+padding:1em;border-radius:8px;font-size:.9em}
+footer{margin-top:2em;color:#666;font-size:.85em}
+</style></head><body>
+<header><h1>Token Due-Diligence Agent</h1>
+<p>Solana tokens, checked against live CoinGecko API data. Every figure
+is traced to its source. Unknown means unknown — never guessed.
+Data by CoinGecko API. Not financial advice.</p></header>
+
+<div class="card"><h2>1 · Due diligence</h2>
+<p>Enter a ticker (<code>SOL</code>, <code>BONK</code>) or a Solana token
+address. The memo is rendered below as cards — price, venues, comparables,
+onchain, security flags, holder concentration — with UNKNOWN sections
+highlighted, not hidden.</p>
+<form method="get" action="/memo">
+<label>Ticker or Solana address
+<input type="text" name="token" placeholder="BONK" required></label>
+<label>CoinGecko API key (optional — unlocks onchain pools &amp; security
+flags; used for this request only, never stored)
+<input type="text" name="key" placeholder="Demo key (optional)"></label>
+<button type="submit">Run due diligence</button></form>
+<p class="muted">Free keyless tier: price, market, 7d chart, venues,
+comparables. With a free Demo key: + Solana pools, liquidity, mint/freeze
+authority. Top-holders needs an Analyst plan.</p></div>
+
+<div class="card"><h2>2 · Monitor — let it watch on its own</h2>
+<p>Polls the live CoinGecko API on a schedule and appends a timestamped
+alert to a log file when a threshold is crossed. A failed poll is logged
+and never turned into a fabricated alert. Runs in the background once
+started; check the log from the link on the status page.</p>
+<form method="get" action="/monitor-start">
+<label>Ticker or Solana address
+<input type="text" name="token" placeholder="BONK" required></label>
+<div class="grid">
+<label>Interval (seconds, ≥ 10)
+<input type="number" name="interval" value="300" min="10"></label>
+<label>Polls (0 = run until stopped)
+<input type="number" name="polls" value="4" min="0"></label>
+<label>Alert when price above (USD, optional)
+<input type="text" name="price_above" placeholder="e.g. 0.000002"></label>
+<label>Alert when price below (USD, optional)
+<input type="text" name="price_below" placeholder="e.g. 0.000001"></label>
+<label>Alert when 24h change above % (optional)
+<input type="text" name="chg24_above" placeholder="e.g. 5"></label>
+<label>Alert when 24h change below % (optional)
+<input type="text" name="chg24_below" placeholder="e.g. -10"></label>
+</div>
+<label>Alerts log file (saved in this project folder)
+<input type="text" name="alerts" value="monitor.log"></label>
+<button type="submit">Start monitor</button></form>
+<p class="muted">Endpoints used: <code>GET /search</code> or
+<code>GET /coins/list</code> once to resolve the token, then
+<code>GET /coins/{id}</code> once per poll. Or run the same thing from
+the terminal: <code>python3 agent.py monitor --token BONK --interval 300
+--alerts monitor.log --chg24-below -10</code></p></div>
+
+<footer>Long Tail: AI Agents with CoinGecko Data — Superteam Earn hackathon.
+Python stdlib only. No key is stored by this UI. Onchain pools, security
+flags and holder concentration need a CoinGecko API key (Analyst plan for
+top-holders); without one they are shown as UNKNOWN.</footer></body></html>

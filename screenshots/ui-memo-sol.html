@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Due-Diligence Agent</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;
+margin:0 auto;padding:0 1em 3em;line-height:1.55;color:#1a1a2e;background:#fafafa}
+header{background:#14213d;color:#fff;padding:1.2em 1.4em;border-radius:0 0 12px 12px}
+header h1{margin:0;font-size:1.5em}header p{margin:.4em 0 0;opacity:.85}
+.card{background:#fff;border:1px solid #e2e2e2;border-radius:12px;
+padding:1.2em 1.4em;margin-top:1.2em;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{margin-top:0}.muted{color:#666;font-size:.9em}
+label{display:block;margin:.6em 0 .2em;font-weight:600}
+input,select{font-size:1rem;padding:.55em .7em;border:1px solid #ccc;
+border-radius:8px;width:100%;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .8em}
+button{font-size:1rem;padding:.6em 1.4em;border:0;border-radius:8px;
+background:#14213d;color:#fff;cursor:pointer;margin-top:1em}
+button:hover{background:#1f3355}
+.badge{display:inline-block;padding:.2em .7em;border-radius:999px;
+font-weight:700;font-size:.95em}
+.badge-low{background:#dcfce7;color:#166534}
+.badge-medium{background:#fef9c3;color:#854d0e}
+.badge-high{background:#fee2e2;color:#991b1b}
+.badge-unknown{background:#e5e7eb;color:#374151}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6em;margin:1em 0}
+.stat div{background:#f4f6fb;border-radius:8px;padding:.7em .9em}
+.stat b{display:block;font-size:1.15em}.stat span{font-size:.8em;color:#666}
+.unknown{background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #f59e0b;
+border-radius:8px;padding:.8em 1em;margin:.8em 0}
+.unknown b{color:#92400e}
+section{margin-top:1.2em}section h3{margin-bottom:.4em}
+table{border-collapse:collapse;width:100%;font-size:.9em}
+th,td{border:1px solid #ddd;padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#f4f6fb}code{background:#f1f1f1;padding:.1em .3em;border-radius:4px}
+pre{background:#111827;color:#e5e7eb;padding:1em;border-radius:8px;overflow:auto}
+.alertlog{white-space:pre-wrap;background:#111827;color:#a7f3d0;
+padding:1em;border-radius:8px;font-size:.9em}
+footer{margin-top:2em;color:#666;font-size:.85em}
+</style></head><body>
+<header><h1>Token Due-Diligence Agent</h1>
+<p>Solana tokens, checked against live CoinGecko API data. Every figure
+is traced to its source. Unknown means unknown — never guessed.
+Data by CoinGecko API. Not financial advice.</p></header>
+<div class='card'><h2>Solana (SOL)</h2><p><span class='badge badge-low'>Verdict: LOW RISK (on fetched data only)</span> <span class='muted'>Generated 2026-12-04 09:58 UTC · CoinGecko id <code>solana</code></span></p><p class='muted'>Solana address: <code>So11111111111111111111111111111111111111112</code> · Input: <code>SOL</code></p><ul><li>24h volume is 20.3% of market cap ($8,018,923,280.00 / $39,454,508,245.00).</li><li>Native SOL: no SPL mint/freeze authority applies, so that check is skipped (not a pass or a fail).</li><li>Holder concentration not checked for native SOL (top-holders is an SPL-token endpoint).</li><li>Risk points: 0 (rule-based tally; see README for the rules). This verdict only covers what the fetched data shows.</li></ul></div><div class='card'><section><h3>Price &amp; market</h3><ul>
+<li><strong>Price:</strong> $66.54  |  <strong>24h:</strong> +2.41%  |  <strong>7d:</strong> -9.22%  |  <strong>30d:</strong> -28.58%</li>
+<li><strong>Market cap:</strong> $39,454,508,245.00  |  <strong>FDV:</strong> $42,495,536,591.00</li>
+<li><strong>24h volume:</strong> $8,018,923,280.00</li>
+<li><strong>All-time high:</strong> $293.31 (-77.31% from ATH)</li>
+<li><strong>Circulating supply:</strong> 592,947,293  |  <strong>Total supply:</strong> 638,649,789</li>
+<li><strong>Categories:</strong> Smart Contract Platform, Solana Ecosystem, Layer 1 (L1), FTX Holdings, Multicoin Capital Portfolio, Proof of Stake (PoS), Alameda Research Portfolio, Andreessen Horowitz (a16z) Portfolio, GMCI Layer 1 Index, GMCI 30 Index, Delphi Ventures Portfolio, GMCI Index, Polychain Capital Portfolio, Made in USA, Coinbase 50 Index, CoinList Launchpad</li>
+</ul></section></div><div class='card'><section><h3>7-day price history</h3><ul>
+<li>7d move (first to last chart point): -9.62%</li>
+<li>7d low: $63.20  |  7d high: $73.87</li>
+<li>Chart points returned: 169 (hourly, USD)</li>
+</ul></section></div><div class='card'><section><h3>Where it trades (top venues by 24h volume)</h3><ul>
+<li>FameEX — SOL/USDT: 24h volume $637,621,110.00</li>
+<li>Binance — SOL/USDT: 24h volume $564,308,086.00</li>
+<li>Bitazza — SOL/THB: 24h volume $532,081,378.00</li>
+<li>BVOX — SOL/USDT: 24h volume $463,979,069.00</li>
+<li>Deepcoin — SOL/USDT: 24h volume $451,713,844.00</li>
+</ul></section></div><div class='card'><section><h3>Same-category comparables</h3><p>Same category (<code>Solana Ecosystem</code>), top 5 by market cap excluding this token:</p>
+<ul>
+<li><strong>Tether (USDT)</strong> — price $0.998787, mkt cap $172,468,468,362.00, 24h +0.04%</li>
+<li><strong>USDC (USDC)</strong> — price $0.999176, mkt cap $68,195,486,673.00, 24h +0.01%</li>
+<li><strong>USDS (USDS)</strong> — price $1.00, mkt cap $6,925,221,667.00, 24h +0.05%</li>
+<li><strong>Chainlink (LINK)</strong> — price $8.42, mkt cap $6,456,079,954.00, 24h +1.71%</li>
+<li><strong>Wrapped Bitcoin (WBTC)</strong> — price $50,673.00, mkt cap $5,942,967,274.00, 24h -3.02%</li>
+</ul></section></div><div class='card'><section><h3>Onchain — Solana (CoinGecko onchain API)</h3><div class='unknown'><b>UNKNOWN — needs a CoinGecko API key.</b><br><ul>
+<li>UNKNOWN — onchain token data needs a CoinGecko API key (free Demo key works; see README). Without a key the endpoint returns HTTP 401, verified 2026-12-04. Free-tier figures above still apply; pool-level liquidity is the gap.</li>
+</ul></div></section></div><div class='card'><section><h3>Top Solana pools</h3><div class='unknown'><b>UNKNOWN — needs a CoinGecko API key.</b><br><ul>
+<li>UNKNOWN — top-pools endpoint needs a CoinGecko API key (free Demo key works). Pool age and per-pool liquidity are the gap.</li>
+</ul></div></section></div><div class='card'><section><h3>Security flags (Token Info)</h3><div class='unknown'><b>UNKNOWN — needs a CoinGecko API key.</b><br><ul>
+<li>UNKNOWN — Token Info needs a CoinGecko API key. Mint authority, freeze authority and GT score cannot be verified on the free keyless tier. Do not assume they are safe.</li>
+</ul></div></section></div><div class='card'><section><h3>Holder concentration (top holders)</h3><div class='unknown'><b>UNKNOWN — needs a CoinGecko API key.</b><br><ul>
+<li>UNKNOWN — the top-holders endpoint needs an Analyst plan or above (verified in CoinGecko docs, 2026-12-04). A free Demo key does not unlock it. Holder concentration is therefore the biggest open gap in this memo.</li>
+</ul></div></section></div><div class='card'><h3>Sources — every figure traced</h3><table><tr><th>Figure</th><th>Endpoint</th><th>Value</th></tr><tr><td>Current price (USD)</td><td><code>GET /coins/solana (market_data.current_price.usd)</code></td><td>$66.54</td></tr><tr><td>Market cap</td><td><code>GET /coins/solana (market_data.market_cap.usd)</code></td><td>$39,454,508,245.00</td></tr><tr><td>Fully diluted valuation</td><td><code>GET /coins/solana (market_data.fully_diluted_valuation.usd)</code></td><td>$42,495,536,591.00</td></tr><tr><td>24h volume</td><td><code>GET /coins/solana (market_data.total_volume.usd)</code></td><td>$8,018,923,280.00</td></tr><tr><td>24h change</td><td><code>GET /coins/solana (market_data.price_change_percentage_24h)</code></td><td>+2.41%</td></tr><tr><td>7d change</td><td><code>GET /coins/solana (market_data.price_change_percentage_7d)</code></td><td>-9.22%</td></tr><tr><td>Categories</td><td><code>GET /coins/solana (categories)</code></td><td>Smart Contract Platform, Solana Ecosystem, Layer 1 (L1), FTX Holdings, Multicoin Capital Portfolio, Proof of Stake (PoS), Alameda Research Portfolio, Andreessen Horowitz (a16z) Portfolio, GMCI Layer 1 Index, GMCI 30 Index, Delphi Ventures Portfolio, GMCI Index, Polychain Capital Portfolio, Made in USA, Coinbase 50 Index, CoinList Launchpad</td></tr><tr><td>7d price range</td><td><code>GET /coins/solana/market_chart?days=7</code></td><td>low $63.20, high $73.87, 169 points</td></tr><tr><td>Top venue by 24h volume</td><td><code>GET /coins/solana/tickers?order=volume_desc</code></td><td>FameEX SOL/USDT ($637,621,110.00)</td></tr><tr><td>Comparables category</td><td><code>GET /coins/markets?category=&lt;first category&gt;</code></td><td>Solana Ecosystem (id solana-ecosystem): USDT ($0.998787), USDC ($0.999176), USDS ($1.00), LINK ($8.42), WBTC ($50,673.00)</td></tr></table></div><div class='card'><h3>API calls made (audit trail)</h3><table><tr><th>Endpoint</th><th>Status</th><th>Detail</th></tr><tr><td><code>/coins/solana?localization=false&amp;tickers=false&amp;market_data=true&amp;community_data=false&amp;developer_data=false</code></td><td>ok</td><td>HTTP 200</td></tr><tr><td><code>/coins/solana/market_chart?vs_currency=usd&amp;days=7</code></td><td>ok</td><td>HTTP 200</td></tr><tr><td><code>/coins/solana/tickers?order=volume_desc</code></td><td>ok</td><td>HTTP 200</td></tr><tr><td><code>/coins/categories?order=market_cap_desc</code></td><td>ok</td><td>HTTP 200</td></tr><tr><td><code>/coins/markets?vs_currency=usd&amp;category=solana-ecosystem&amp;order=market_cap_desc&amp;per_page=6&amp;price_change_percentage=24h</code></td><td>ok</td><td>HTTP 200</td></tr><tr><td><code>/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112</code></td><td>skipped (needs key)</td><td>No COINGECKO_API_KEY set</td></tr><tr><td><code>/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools</code></td><td>skipped (needs key)</td><td>No COINGECKO_API_KEY set</td></tr><tr><td><code>/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info</code></td><td>skipped (needs key)</td><td>No COINGECKO_API_KEY set</td></tr><tr><td><code>/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders?holders=10</code></td><td>skipped (needs key)</td><td>No COINGECKO_API_KEY set</td></tr></table></div><div class='card'><h3>Warnings / limits</h3><ul><li>Native asset SOL (wrapped mint So111...). No SPL contract authority applies — mint/freeze checks are not applicable.</li><li>Onchain token data unavailable without an API key.</li></ul></div><p><a href='/'>← Run another token</a> · <a href='/monitor'>Monitor</a></p>
+<footer>Long Tail: AI Agents with CoinGecko Data — Superteam Earn hackathon.
+Python stdlib only. No key is stored by this UI. Onchain pools, security
+flags and holder concentration need a CoinGecko API key (Analyst plan for
+top-holders); without one they are shown as UNKNOWN.</footer></body></html>
