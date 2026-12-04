@@ -1,0 +1,3 @@
+# No third-party dependencies.
+# Python 3.10+ standard library only (urllib, json, http.server).
+# Nothing to install: python3 agent.py <ticker-or-address>
