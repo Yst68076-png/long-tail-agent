@@ -3,6 +3,21 @@
 Built 2026-12-04, tested live against the CoinGecko API (keyless tier).
 No key, no repo, no submission was made by this build.
 
+## Analyst update (2026-12-05)
+
+- The hackathon Analyst access was claimed, stored outside the project, and
+  verified against the CoinGecko Pro API.
+- SOL, JUP, and BONK were re-run end to end with no failed or skipped calls.
+  All three verdicts were LOW RISK on fetched data.
+- The previously missing onchain liquidity, pool, mint/freeze authority, GT
+  score, and top-10 holder concentration sections now contain live data.
+  Full memos are in `tests/memos-analyst/`.
+- The public GitHub repo now exists. Remaining work is final polish, the
+  demo video, deployment/demo access, and the Superteam Earn submission.
+- The older keyless-tier analysis below is retained as the build record; its
+  statements about the missing Analyst key and repo are superseded by this
+  update.
+
 ## v2 update (2026-12-04, same day — see CHANGELOG.md)
 
 - **Monitor mode added.** The agent now polls on its own and alerts on

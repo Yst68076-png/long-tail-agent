@@ -1,5 +1,16 @@
 # Changelog
 
+## Analyst verification — 2026-12-05
+
+- Claimed the hackathon Analyst access and verified it against the CoinGecko
+  Pro API without writing the key to the project.
+- Re-ran SOL, JUP, and BONK end to end. SOL completed 9/9 calls; JUP and BONK
+  completed 10/10 calls. No call failed or was skipped.
+- All three verdicts were LOW RISK on fetched data. Top-10 holder shares were
+  SOL 60.18%, JUP 64.66%, and BONK 40.75%.
+- Saved the full Analyst memos in `tests/memos-analyst/` and appended the run
+  summary to `tests/test_log.md`.
+
 ## v2 — 2026-12-04 (monitor mode + web UI rebuild)
 
 ### Added

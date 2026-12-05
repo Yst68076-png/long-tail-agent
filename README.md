@@ -64,10 +64,11 @@ No installs. Python 3.10+ standard library only.
 python3 agent.py BONK
 ```
 
-With a CoinGecko API key (free Demo key — see below), onchain data unlocks:
+With a CoinGecko API key, onchain data unlocks. Use `demo` for a free
+Demo key or `pro` for an Analyst/Pro key:
 
 ```bash
-COINGECKO_API_KEY=<your demo key> python3 agent.py BONK
+COINGECKO_API_KEY=<your key> COINGECKO_API_KEY_TYPE=pro python3 agent.py BONK
 ```
 
 Minimal web UI (same agent, memo rendered as cards with a verdict
@@ -86,7 +87,7 @@ Rendered samples from the live test run are in
 | Step | What |
 |---|---|
 | 1. Python | 3.10+ (`python3 --version`). No pip packages needed — see `requirements.txt` (stdlib only). |
-| 2. (Optional) CoinGecko API key | Create a free account at coingecko.com, copy a **Demo** API key, put it in `.env` (see `.env.example`). Without a key the agent still runs on the free keyless tier; onchain sections are marked UNKNOWN. |
+| 2. (Optional) CoinGecko API key | Create a free account at coingecko.com and copy a **Demo** API key, or use an Analyst/Pro key with `COINGECKO_API_KEY_TYPE=pro`. Put the key in `.env` (see `.env.example`). Without a key the agent still runs on the free keyless tier; onchain sections are marked UNKNOWN. |
 | 3. Run | `python3 agent.py <ticker-or-address>` |
 
 `.env.example`:
@@ -123,9 +124,9 @@ single call for Wrapped SOL returned 200 once, then 401 on every retry;
 treated as a transient anomaly, not as access.) The agent therefore
 degrades gracefully: without a key it still produces a full memo from the
 keyless endpoints and marks the onchain sections UNKNOWN with the exact
-reason. The free Demo key is the intended upgrade path; the hackathon's
-complimentary Analyst key (claim by 12 Dec 2026, 23:59 UTC) unlocks
-`top_holders` as well.
+reason. The free Demo key is the intended upgrade path for token, pool, and
+token-info data. The hackathon Analyst access was claimed and verified live
+on 2026-12-05; it also unlocks `top_holders`.
 
 Attribution: every screen and memo carries "Data by CoinGecko API", and
 the memo's Sources table names the endpoint behind each figure.
@@ -178,6 +179,19 @@ display name — fixed by mapping names via `/coins/categories`. The
 `/onchain/*` 401s without a key are expected and recorded, not failures
 of the agent.
 
+### Analyst verification — 2026-12-05
+
+The same three tokens were re-run against the CoinGecko Pro API with the
+hackathon Analyst access. Every API call succeeded, including all onchain
+token, pools, token-info, and top-holders calls. Full memos are in
+`tests/memos-analyst/`; the summary is appended to `tests/test_log.md`.
+
+| Token | Calls OK | Failed/skipped | Verdict | Top-10 holders |
+|---|---:|---:|---|---:|
+| SOL | 9 | 0 | LOW RISK | 60.18% |
+| JUP | 10 | 0 | LOW RISK | 64.66% |
+| BONK | 10 | 0 | LOW RISK | 40.75% |
+
 ## Project structure
 
 ```
@@ -196,13 +210,13 @@ tests/test_log.md   Test summary
 tests/monitor_test.log      Monitor test: BONK, 2 polls, 2 alerts (live)
 tests/monitor_ui_test.log   Monitor via the web UI: BONK, 2 polls, 2 alerts
 tests/raw/          Raw API responses from the test run
-tests/memos/        Memos produced in the test run
+tests/memos/        Keyless-tier memos produced in the test run
+tests/memos-analyst/ Analyst-access memos verified 2026-12-05
 screenshots/        Real output screenshots (CLI + memo) and rendered UI samples
 ```
 
 ## What still needs the user
 
-See `ASSESSMENT.md`. In short: a CoinGecko account + the free Analyst
-access form (by 12 Dec 2026), a public GitHub repo under the user's
-account, the Superteam Earn submission, and publishing the demo video.
-No account was created, no repo was made, nothing was submitted by this build.
+See `ASSESSMENT.md`. The CoinGecko Analyst access and public GitHub repo are
+in place. Remaining submission work is the demo video, final product polish,
+and the Superteam Earn submission before 15 Dec 2026, 23:59 UTC.
