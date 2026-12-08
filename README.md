@@ -46,7 +46,7 @@ Output: a Markdown memo with
 - price, 24h / 7d / 30d change, market cap, FDV, 24h volume, ATH, supply
 - 7-day price history (first-to-last move, low/high, point count)
 - top trading venues by 24h volume
-- same-category comparables (top 5 by market cap)
+- same-category comparables (informative category, nearest 5 peers by market cap; stablecoins excluded unless the subject is a stablecoin)
 - onchain Solana data: token price, total reserve (liquidity), 24h volume, top pools, pool age
 - security flags: mint authority, freeze authority, GeckoTerminal score, holder distribution
 - holder concentration (top-10 share)
@@ -206,6 +206,7 @@ CHANGELOG.md        v1 → v2 changes, test evidence, remaining gaps
 DEMO_SCRIPT.md      Shot-by-shot demo video script (<= 3 min)
 ASSESSMENT.md       Honest assessment vs the judging lens
 tests/run_tests.py  Live test runner (3 tokens)
+tests/test_comparables.py  Offline comparables-selection tests
 tests/test_log.md   Test summary
 tests/monitor_test.log      Monitor test: BONK, 2 polls, 2 alerts (live)
 tests/monitor_ui_test.log   Monitor via the web UI: BONK, 2 polls, 2 alerts

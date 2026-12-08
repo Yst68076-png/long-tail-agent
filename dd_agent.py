@@ -28,6 +28,7 @@ No wallet, no transaction, no real money is ever involved.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import time
@@ -273,6 +274,113 @@ def resolve_input(client: CoinGecko, raw: str, cache_dir: str = ".cache"):
     return coin_id, addr, notes
 
 
+# ---------------------------------------------------------------- comparables
+
+_STABLECOIN_IDS = {
+    "tether", "usd-coin", "dai", "usds", "ethena-usde", "first-digital-usd",
+    "paypal-usd", "true-usd", "usdd", "frax", "liquity-usd", "gho",
+    "mountain-protocol-usdm", "usual-usd", "resolv-usd",
+}
+_STABLECOIN_SYMBOLS = {
+    "USDT", "USDC", "DAI", "USDS", "USDE", "FDUSD", "PYUSD", "TUSD",
+    "USDD", "FRAX", "LUSD", "GHO", "USDM", "USD0", "USR",
+}
+
+
+def _is_stablecoin(row: dict) -> bool:
+    """Conservative stablecoin check for comparable filtering.
+
+    Known ids/symbols always count. A USD-looking symbol trading within
+    five cents of $1 also counts; price alone never does, so an ordinary
+    token that happens to trade near $1 is not silently removed.
+    """
+    if row.get("id") in _STABLECOIN_IDS:
+        return True
+    symbol = str(row.get("symbol") or "").upper()
+    if symbol in _STABLECOIN_SYMBOLS:
+        return True
+    price = row.get("current_price")
+    return ("USD" in symbol and isinstance(price, (int, float))
+            and 0.95 <= float(price) <= 1.05)
+
+
+def choose_comparable_category(categories: list[str]) -> str | None:
+    """Pick the most informative category for peer comparison.
+
+    Broad ecosystem/index/portfolio buckets make nearly every Solana token
+    compare against USDT, USDC, and SOL. Prefer a functional or thematic
+    category (DEX, Solana Meme, Layer 1, ...), while keeping Solana
+    Ecosystem as a fallback when nothing more specific is listed.
+    """
+    if not categories:
+        return None
+
+    def score(name: str) -> int:
+        low = name.lower()
+        value = 0
+        if name == "Solana Meme":
+            value += 100
+        if "dex aggregator" in low:
+            value += 85
+        if "decentralized exchange" in low or low.endswith("(dex)"):
+            value += 80
+        if "smart contract platform" in low:
+            value += 75
+        if "layer 1" in low:
+            value += 70
+        if "perpetual" in low:
+            value += 65
+        if "meme" in low:
+            value += 60
+        if "dog-themed" in low or "cat-themed" in low:
+            value += 55
+        if "decentralized finance" in low or "(defi)" in low:
+            value += 50
+        if "launchpad" in low:
+            value += 45
+        if "stablecoin" in low:
+            value += 90
+        if "ecosystem" in low:
+            value -= 25 if name == "Solana Ecosystem" else 80
+        if "index" in low or "holdings" in low or "portfolio" in low:
+            value -= 100
+        if name == "Made in USA":
+            value -= 60
+        if "exchange-based" in low:
+            value -= 10
+        return value
+
+    # max() keeps the first category on ties, preserving CoinGecko order.
+    return max(categories, key=score)
+
+
+def select_comparables(rows: list[dict], coin_id: str,
+                       subject_market_cap, category_name: str,
+                       limit: int = 5) -> list[dict]:
+    """Select same-category peers closest in market cap to the subject.
+
+    Stablecoins are removed unless the subject itself is in a stablecoin
+    category. When the subject market cap is unavailable, fall back to the
+    API's market-cap-descending order rather than inventing a ranking.
+    """
+    subject_is_stablecoin = "stablecoin" in category_name.lower()
+    peers = [row for row in rows
+             if row.get("id") != coin_id
+             and (subject_is_stablecoin or not _is_stablecoin(row))]
+    try:
+        subject_cap = float(subject_market_cap)
+    except (TypeError, ValueError):
+        subject_cap = 0.0
+    if subject_cap > 0:
+        def distance(row):
+            cap = row.get("market_cap")
+            if not isinstance(cap, (int, float)) or cap <= 0:
+                return float("inf")
+            return abs(math.log(float(cap) / subject_cap))
+        peers.sort(key=distance)
+    return peers[:limit]
+
+
 # ---------------------------------------------------------------- memo build
 
 def _fmt_usd(x):
@@ -398,16 +506,14 @@ def build_memo(client: CoinGecko, raw_input: str) -> Memo:
                               "- UNKNOWN — /tickers returned no data."))
         memo.warnings.append("Ticker/venue data unavailable in this run.")
 
-    # --- comparables: same first category (free tier) --------------------
+    # --- comparables: informative category, nearest-size peers -----------
     # /coins/markets takes a category *id* (slug), while /coins/{id} returns
-    # display names — slugify the name ("Smart Contract Platform" ->
-    # "smart-contract-platform"). If the slug 404s, say so, don't fake it.
+    # display names. Broad ecosystem buckets are dominated by stablecoins
+    # and SOL, so choose a functional/thematic category when one exists and
+    # rank peers by market-cap proximity instead of raw size.
     comp_body = "- No category listed, so no comparables could be pulled."
     if cats:
-        # Prefer a Solana category when one is listed (CoinGecko's first
-        # category is arbitrary — BONK's is "BNB Chain Ecosystem", which
-        # says nothing about the token as a Solana asset).
-        cat_name = next((c for c in cats if "Solana" in c), cats[0])
+        cat_name = choose_comparable_category(cats)
         cat_slug = client.category_id(cat_name)
         if not cat_slug:
             comp_body = (f"- UNKNOWN — category `{cat_name}` has no id in "
@@ -416,24 +522,39 @@ def build_memo(client: CoinGecko, raw_input: str) -> Memo:
         else:
             mk = client.get("/coins/markets",
                             {"vs_currency": "usd", "category": cat_slug,
-                             "order": "market_cap_desc", "per_page": "6",
+                             "order": "market_cap_desc", "per_page": "50",
                              "price_change_percentage": "24h"})
             if mk:
-                rows = [c for c in mk if c["id"] != coin_id][:5]
+                rows = select_comparables(mk, coin_id, mcap, cat_name)
                 memo.sources.append(
                     ("Comparables category",
-                     "GET /coins/markets?category=<first category>",
+                     "GET /coins/markets?category=<selected category>&per_page=50",
                      f"{cat_name} (id {cat_slug}): " + ", ".join(
                          f"{c['symbol'].upper()} ({_fmt_usd(c.get('current_price'))})"
                          for c in rows) if rows else "none"))
-                comp_body = (
-                    f"Same category (`{cat_name}`), top 5 by market cap excluding this token:\n"
-                    + "\n".join(
-                        f"- **{c['name']} ({c['symbol'].upper()})** — "
-                        f"price {_fmt_usd(c.get('current_price'))}, "
-                        f"mkt cap {_fmt_usd(c.get('market_cap'))}, "
-                        f"24h {_pct(c.get('price_change_percentage_24h'))}"
-                        for c in rows))
+                if rows:
+                    def peer_line(c):
+                        ratio = ""
+                        cap = c.get("market_cap")
+                        if (isinstance(cap, (int, float)) and cap > 0
+                                and isinstance(mcap, (int, float)) and mcap > 0):
+                            ratio = f" ({float(cap) / float(mcap):.2f}x this token)"
+                        return (
+                            f"- **{c['name']} ({c['symbol'].upper()})** — "
+                            f"price {_fmt_usd(c.get('current_price'))}, "
+                            f"mkt cap {_fmt_usd(cap)}{ratio}, "
+                            f"24h {_pct(c.get('price_change_percentage_24h'))}")
+                    comp_body = (
+                        f"Same category (`{cat_name}`), nearest peers by "
+                        "market cap (stablecoins excluded unless this is a "
+                        "stablecoin category):\n"
+                        + "\n".join(peer_line(c) for c in rows))
+                else:
+                    comp_body = (
+                        f"- UNKNOWN — category `{cat_name}` returned no "
+                        "non-stablecoin peers in the first 50 rows.")
+                    memo.warnings.append(
+                        f"No usable comparables returned for '{cat_name}'.")
             else:
                 comp_body = (f"- UNKNOWN — comparables lookup failed for category "
                              f"`{cat_name}` (id `{cat_slug}`); the markets call "

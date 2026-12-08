@@ -14,6 +14,11 @@ No key, no repo, no submission was made by this build.
   Full memos are in `tests/memos-analyst/`.
 - The public GitHub repo now exists. Remaining work is final polish, the
   demo video, deployment/demo access, and the Superteam Earn submission.
+- Comparables were polished later on 2026-12-05: the agent now prefers an
+  informative category over Solana Ecosystem, excludes stablecoins for
+  non-stablecoin subjects, and ranks peers by market-cap proximity. A live
+  BONK check returned Solana Meme peers instead of USDT/USDC/SOL. Gap #4
+  below is therefore closed; the older wording is retained as history.
 - The older keyless-tier analysis below is retained as the build record; its
   statements about the missing Analyst key and repo are superseded by this
   update.

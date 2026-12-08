@@ -1,5 +1,18 @@
 # Changelog
 
+## Comparables polish — 2026-12-05
+
+- Comparable selection no longer defaults to the broad Solana Ecosystem
+  bucket, whose largest rows are stablecoins and SOL. It now prefers an
+  informative functional/thematic category (for example Solana Meme for
+  BONK, Dex Aggregator for JUP, Smart Contract Platform for SOL), fetches
+  50 category rows, excludes stablecoins unless the subject is itself a
+  stablecoin, and ranks peers by market-cap proximity to the subject.
+- Added offline regression tests in `tests/test_comparables.py`.
+- Live keyless BONK check on 2026-12-05 selected `Solana Meme`
+  (`solana-meme-coins`) and returned WIF, TRUMP, PENGU, USELESS, and DOG
+  as nearest-size peers; the markets call returned HTTP 200.
+
 ## Analyst verification — 2026-12-05
 
 - Claimed the hackathon Analyst access and verified it against the CoinGecko
