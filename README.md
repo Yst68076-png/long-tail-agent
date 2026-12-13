@@ -13,6 +13,17 @@ python3 agent.py BONK
 python3 agent.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --out memo.md
 ```
 
+## Demo
+
+- **Live demo**: https://muse.ai/s/token-due-diligence-agent-demo-ixe6rxmxpaxdh1xg/nddao-92W_Vk1fpjy9q5sl7bzEXXz8_ESnLtIqmplaQ
+  Type a ticker (SOL, BONK, JUP) or a Solana token address and get a
+  due-diligence memo generated live in the browser from the public
+  CoinGecko API. Figures the API does not return are shown as UNKNOWN,
+  never invented.
+- **Demo video** (2:10): https://youtu.be/B65kFMLsjEc
+  Live BONK/JUP/SOL memos with Analyst access, the web UI, and a real
+  two-poll monitor alert run.
+
 ## v2 — monitor mode (new)
 
 The agent now also acts on its own: poll a token on a schedule and
@@ -216,8 +227,10 @@ tests/memos-analyst/ Analyst-access memos verified 2026-12-05
 screenshots/        Real output screenshots (CLI + memo) and rendered UI samples
 ```
 
-## What still needs the user
+## Submission status
 
-See `ASSESSMENT.md`. The CoinGecko Analyst access and public GitHub repo are
-in place. Remaining submission work is the demo video, final product polish,
-and the Superteam Earn submission before 15 Dec 2026, 23:59 UTC.
+Prepared for the CoinGecko Long Tail AI Agents track on Superteam Earn
+(deadline 15 Dec 2026, 23:59 UTC). The CoinGecko Analyst access, the
+public GitHub repo, the live demo, and the demo video above are all in
+place. See `ASSESSMENT.md` for an honest assessment against the judging
+lens.
